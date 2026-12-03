@@ -1,0 +1,56 @@
+---
+import { getCollection } from "astro:content";
+import { getRelativeLocaleUrl } from "astro:i18n";
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Breadcrumb from "@/components/Breadcrumb.astro";
+import Main from "@/components/Main.astro";
+import Footer from "@/components/Footer.astro";
+import { slugifyStr } from "@/utils/slugify";
+import { postFilter } from "@/utils/postFilter";
+import { useTranslations } from "@/i18n";
+import config from "@/config";
+import categories from "@/data/categories.json";
+
+const posts = await getCollection("posts", postFilter);
+
+const locale = Astro.currentLocale ?? config.site.lang;
+const t = useTranslations(locale);
+
+const categoriesWithCount = categories.categories.map(category => ({
+  ...category,
+  href: getRelativeLocaleUrl(locale, `tags/${slugifyStr(category.label)}/`),
+  count: posts.filter(({ data }) => data.tags.includes(category.label)).length,
+}));
+---
+
+<Layout title={`${t.pages.categoriesTitle} | ${config.site.title}`}>
+  <Header />
+
+  <Breadcrumb />
+
+  <Main pageTitle={t.pages.categoriesTitle} pageDesc={t.pages.categoriesDesc}>
+    <ul class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+      {
+        categoriesWithCount.map(({ label, description, href, count }) => (
+          <li>
+            <a
+              href={href}
+              class:list={[
+                "border-border bg-muted block h-full rounded-md border p-5",
+                "hover:border-accent hover:text-accent",
+                "focus-visible:border-accent focus-visible:text-accent",
+              ]}
+            >
+              <span class="text-lg font-medium">{label}</span>
+              <span class="text-muted-foreground ms-2 text-sm">{count} 篇</span>
+              <p class="text-muted-foreground mt-2 text-sm">{description}</p>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </Main>
+
+  <Footer />
+</Layout>

@@ -1,0 +1,24 @@
+{
+  "categories": [
+    {
+      "key": "work",
+      "label": "工作",
+      "description": "项目复盘、职场记录、效率与方法"
+    },
+    {
+      "key": "life",
+      "label": "生活",
+      "description": "日常随笔、见闻片段、热爱的事"
+    },
+    {
+      "key": "learning",
+      "label": "学习",
+      "description": "学习笔记、技术钻研、读书摘记"
+    },
+    {
+      "key": "thoughts",
+      "label": "感悟",
+      "description": "所思所想、阶段复盘、自省与沉淀"
+    }
+  ]
+}
