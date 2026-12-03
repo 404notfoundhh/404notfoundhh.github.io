@@ -27,9 +27,10 @@ pnpm check:content  # frontmatter 分类约定校验（提交前必跑）
 
 1. **文件名 = URL slug**，英文 kebab-case（`my-first-post.md`）
 2. **frontmatter 的 `tags[0]` 必须是分类标签**（工作/生活/学习/感悟），`check:content` 会强制校验，目录与标签必须匹配
-3. `draft: true` 时对外不可见（dev 模式除外）；发布 = 改为 `false` 并提交
-4. `title`/`description` 必填；description 是列表页摘要，一两句话
-5. 分类定义的单一事实源：`src/data/categories.json`（页面与校验脚本共用）
+3. **`tags[1:]` 从标签词表选**：`src/data/tags.json`（技术方向/兴趣爱好/持续学习三组），词表外标签校验脚本会提醒；新方向先加词表再用
+4. `draft: true` 时对外不可见（dev 模式除外）；发布 = 改为 `false` 并提交
+5. `title`/`description` 必填；description 是列表页摘要，一两句话
+6. 分类定义的单一事实源：`src/data/categories.json`；标签词表：`src/data/tags.json`（`/tags` 页按词表分组展示，未使用的灰显；About 页有「我的标签」墙，两处随词表同步维护）
 
 ## 代码结构
 

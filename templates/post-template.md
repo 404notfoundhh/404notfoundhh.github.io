@@ -5,7 +5,8 @@ featured: false
 draft: true
 tags:
   - 感悟 # 第一个标签必须是分类：工作 / 生活 / 学习 / 感悟
-  - 其他标签
+  # 其余标签从词表选（src/data/tags.json，/tags 页面按分组展示）：
+  # Web前端 / AI应用开发 / 后端开发 / 滑雪 / 健身 / 旅游 / 摄影 / LOL / 理财学习
 description: 一两句话的文章摘要，会显示在文章列表和分享卡片中。
 ---
 

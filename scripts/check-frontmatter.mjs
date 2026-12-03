@@ -17,10 +17,14 @@ import { join, relative, dirname } from "node:path";
 
 const POSTS_DIR = "src/content/posts";
 const CATEGORIES_FILE = "src/data/categories.json";
+const TAGS_FILE = "src/data/tags.json";
 
 const { categories } = JSON.parse(readFileSync(CATEGORIES_FILE, "utf-8"));
 const labelToKey = new Map(categories.map(({ label, key }) => [label, key]));
 const keyToLabel = new Map(categories.map(({ label, key }) => [key, label]));
+
+const { groups } = JSON.parse(readFileSync(TAGS_FILE, "utf-8"));
+const registeredTags = new Set(groups.flatMap(({ tags }) => tags));
 
 /** 递归收集 md/mdx 文件（跳过下划线开头的目录）。 */
 function collectMarkdownFiles(dir) {
@@ -94,6 +98,7 @@ function readTags(frontmatterLines) {
 }
 
 const errors = [];
+const warnings = [];
 const files = collectMarkdownFiles(POSTS_DIR);
 
 for (const file of files) {
@@ -134,6 +139,15 @@ for (const file of files) {
       `${relPath}: 文件应放在 ${categoryKey}/ 目录（第一个标签为「${keyToLabel.get(categoryKey)}」），当前目录为 ${dirName}`
     );
   }
+
+  // 词表外的标签给温和提醒（不阻断），避免同义标签分裂
+  for (const tag of tags.slice(1)) {
+    if (!registeredTags.has(tag)) {
+      warnings.push(
+        `${relPath}: 标签「${tag}」不在词表中（如需保留可在 src/data/tags.json 添加）`
+      );
+    }
+  }
 }
 
 if (errors.length > 0) {
@@ -144,4 +158,12 @@ if (errors.length > 0) {
   process.exit(1);
 }
 
-console.log(`✔ 内容校验通过：${files.length} 篇文章 frontmatter 合规。`);
+for (const warning of warnings) {
+  console.warn(`  ⚠ ${warning}`);
+}
+
+console.log(
+  `✔ 内容校验通过：${files.length} 篇文章 frontmatter 合规` +
+    (warnings.length > 0 ? `（${warnings.length} 条标签提醒）` : "") +
+    "。"
+);
