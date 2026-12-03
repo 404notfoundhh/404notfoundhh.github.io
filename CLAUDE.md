@@ -45,6 +45,9 @@ pnpm check:content  # frontmatter 分类约定校验（提交前必跑）
 - **动态 OG 图已关闭**（`dynamicOgImage: false`）：satori 用 Google Sans Code 无中文字形。换静态图改 `public/default-og.jpg`。若要开启需为 satori 提供 CJK 字体
 - 中文标签经 `slugifyStr` 的 kebabcase 分支保留原字符，URL 可用
 - 搜索用 pagefind 1.6（支持中文分词），索引在 build 时生成并复制到 `public/pagefind/`
+- 社交图标在 `src/assets/icons/socials/`（zhihu/douyin/xiaohongshu/weibo 已备好，名称即文件名）；
+  新增平台 = 放图标 + 在 `astro-paper.config.ts` 的 socials 里加条目
+- 社交链接的国内账号（知乎/抖音/小红书）在 config 中以注释占位，用户开通后填链接取消注释
 
 ## Git 与部署
 

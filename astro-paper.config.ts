@@ -30,10 +30,16 @@ export default defineAstroPaperConfig({
     search: "pagefind",
     toc: true,
   },
-  socials: [{ name: "github", url: "https://github.com/404notfoundhh" }],
+  // 国内平台账号：开通后取消对应注释并填入真实主页链接（图标已就绪，无需改代码）
+  socials: [
+    { name: "github", url: "https://github.com/404notfoundhh" },
+    // { name: "zhihu", url: "https://www.zhihu.com/people/<你的知乎id>", linkTitle: "知乎" },
+    // { name: "douyin", url: "https://www.douyin.com/user/<你的抖音id>", linkTitle: "抖音" },
+    // { name: "xiaohongshu", url: "https://www.xiaohongshu.com/user/profile/<你的id>", linkTitle: "小红书" },
+  ],
   shareLinks: [
-    { name: "x", url: "https://x.com/intent/post?url=" },
-    { name: "telegram", url: "https://t.me/share/url?url=" },
+    { name: "weibo", url: "https://service.weibo.com/share/share.php?url=", linkTitle: "分享到微博" },
+    { name: "x", url: "https://x.com/intent/post?url=", linkTitle: "分享到 X" },
     { name: "mail", url: "mailto:?subject=推荐一篇文章&body=" },
   ],
 });
