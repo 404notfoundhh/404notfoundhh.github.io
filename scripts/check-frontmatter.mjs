@@ -7,6 +7,7 @@
  * 1. 每篇文章必须有非空的 title、description、pubDatetime
  * 2. tags 必须存在，且第一个标签必须是四大分类之一（工作/生活/学习/感悟）
  * 3. 文件必须放在与分类对应的目录下（work/life/learning/thoughts）
+ * 4. posts 目录下不允许游离文件（非 .md/.mdx 且非图片）：内容系统不会加载它们
  *
  * 结构性错误（类型错误、缺字段导致 schema 不过）由 astro build 的
  * zod schema 校验兜底；本脚本聚焦分类约定。
@@ -18,6 +19,7 @@ import { join, relative, dirname } from "node:path";
 const POSTS_DIR = "src/content/posts";
 const CATEGORIES_FILE = "src/data/categories.json";
 const TAGS_FILE = "src/data/tags.json";
+const IMAGE_PATTERN = /\.(png|jpe?g|webp|svg|gif|avif|mp4|webm)$/i;
 
 const { categories } = JSON.parse(readFileSync(CATEGORIES_FILE, "utf-8"));
 const labelToKey = new Map(categories.map(({ label, key }) => [label, key]));
@@ -42,6 +44,24 @@ function collectMarkdownFiles(dir) {
     }
   }
   return files;
+}
+
+/** 递归收集非 md/mdx、非图片资源的游离文件（内容系统不会加载它们）。 */
+function collectStrayFiles(dir) {
+  const strays = [];
+  for (const name of readdirSync(dir)) {
+    const fullPath = join(dir, name);
+    if (statSync(fullPath).isDirectory()) {
+      if (!name.startsWith("_") && !name.startsWith(".")) {
+        strays.push(...collectStrayFiles(fullPath));
+      }
+      continue;
+    }
+    if (!IMAGE_PATTERN.test(name) && !/\.(md|mdx)$/.test(name) && !name.startsWith(".")) {
+      strays.push(fullPath);
+    }
+  }
+  return strays;
 }
 
 /** 提取 frontmatter 文本块（第一对 --- 之间的内容）。 */
@@ -100,6 +120,12 @@ function readTags(frontmatterLines) {
 const errors = [];
 const warnings = [];
 const files = collectMarkdownFiles(POSTS_DIR);
+
+for (const stray of collectStrayFiles(POSTS_DIR)) {
+  errors.push(
+    `${relative(process.cwd(), stray)}: 游离文件（非 .md/.mdx 且非图片），内容系统不会加载它 —— 文件名是否忘了 .md 后缀？`
+  );
+}
 
 for (const file of files) {
   const relPath = relative(process.cwd(), file);

@@ -15,3 +15,7 @@
 
 # Ignore MDX files
 *.mdx
+
+# 内容是作者的原创文字，不做机器格式化，也不进 format:check 门禁
+# （网页端编辑的空行/断行差异不应阻断部署）
+src/content
