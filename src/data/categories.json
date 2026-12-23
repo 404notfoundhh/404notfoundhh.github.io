@@ -1,24 +1,40 @@
 {
   "categories": [
     {
-      "key": "work",
-      "label": "工作",
-      "description": "项目复盘、职场记录、效率与方法"
-    },
-    {
-      "key": "life",
-      "label": "生活",
-      "description": "日常随笔、见闻片段、热爱的事"
+      "key": "ai",
+      "label": "AI 应用开发",
+      "description": "用户只发了一条消息，背后有几个 Agent 在工作？我会顺着一次请求，写清楚它们如何分工、调用工具，以及出错后怎么排查。",
+      "summary": "Agent、工具与协作",
+      "group": "technology"
     },
     {
       "key": "learning",
-      "label": "学习",
-      "description": "学习笔记、技术钻研、读书摘记"
+      "label": "算法学习",
+      "description": "把没想明白的算法拆成一个小例子，先用纸笔走一遍，再写代码验证。从数据结构一路学到模型背后的原理。",
+      "summary": "从例子推到原理",
+      "group": "technology"
+    },
+    {
+      "key": "fullstack",
+      "label": "全栈开发 & 部署",
+      "description": "从浏览器发出请求，到服务端读写数据，再到代码上线。这里记录把一个想法做成可用产品的过程。",
+      "summary": "从页面到服务上线",
+      "group": "technology"
     },
     {
       "key": "thoughts",
-      "label": "感悟",
-      "description": "所思所想、阶段复盘、自省与沉淀"
+      "label": "职业成长",
+      "description": "做了五年前端，为什么决定换个方向？回头看看，哪些前端经验在做 Agent 时依然用得上。",
+      "summary": "转岗与工作复盘",
+      "legacyLabel": "感悟",
+      "group": "experiences"
+    },
+    {
+      "key": "life",
+      "label": "生活记录",
+      "description": "第一次去崇礼滑雪，健身时的一点进步，还有旅途中想停下来拍张照的瞬间。",
+      "summary": "滑雪、旅行与健身",
+      "group": "experiences"
     }
   ]
 }

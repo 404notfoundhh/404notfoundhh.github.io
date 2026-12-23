@@ -4,7 +4,7 @@ pubDatetime: 2026-12-03T16:00:00+08:00
 featured: false
 draft: true
 tags:
-  - 学习
+  - 算法学习
 description: 学习笔记的结构示例，填好内容后把 draft 改为 false 即可发布。
 ---
 

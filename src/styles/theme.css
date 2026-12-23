@@ -7,28 +7,39 @@
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-border: var(--border);
-  --font-app: var(--font-google-sans-code);
+  --font-app:
+    system-ui, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  --font-mono: var(--font-google-sans-code), monospace;
 }
 
 /* Light theme values */
 :root,
 [data-theme="light"] {
-  --background: #fdfdfd;
-  --foreground: #282728;
-  --accent: #006cac;
-  --accent-foreground: #ffffff;
-  --muted: #e6e6e6;
-  --muted-foreground: #6b7280;
-  --border: #ece9e9;
+  --background: #fcfcfd;
+  --foreground: #121215;
+  --accent: #39677e;
+  --accent-foreground: #fff;
+  --muted: #f4f4f5;
+  --muted-foreground: #56565f;
+  --border: #dfdfe2;
+  --topic-ai: #49759a;
+  --topic-learning: #8062a8;
+  --topic-fullstack: #337e76;
+  --topic-thoughts: #a66a38;
+  --topic-life: #517b84;
 }
 
-/* Dark theme values */
 [data-theme="dark"] {
-  --background: #212737;
-  --foreground: #eaedf3;
-  --accent: #ff6b01;
-  --accent-foreground: #ffffff;
-  --muted: #343f60;
-  --muted-foreground: #afb9ca;
-  --border: #ab4b08;
+  --background: #151517;
+  --foreground: #f3f3f5;
+  --accent: #9dc9de;
+  --accent-foreground: #121215;
+  --muted: #222226;
+  --muted-foreground: #b6b6bf;
+  --border: #38383d;
+  --topic-ai: #91bee1;
+  --topic-learning: #c3a7ff;
+  --topic-fullstack: #82cdb8;
+  --topic-thoughts: #edb989;
+  --topic-life: #94ccda;
 }

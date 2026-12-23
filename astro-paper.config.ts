@@ -4,7 +4,7 @@ export default defineAstroPaperConfig({
   site: {
     url: "https://404notfoundhh.github.io/",
     title: "Kittiwake",
-    description: "个人博客 —— 工作、生活、学习与感悟的沉淀之地。",
+    description: "Evan 的个人博客，写 AI Agent、算法和全栈开发，也记录职业选择、滑雪、旅行与健身。",
     author: "Jiangdianyin",
     profile: "https://github.com/404notfoundhh",
     ogImage: "default-og.jpg",

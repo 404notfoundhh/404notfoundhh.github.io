@@ -2,8 +2,10 @@
 import { getEntry, render } from "astro:content";
 import Layout from "@/layouts/Layout.astro";
 import Header from "@/components/Header.astro";
-import Breadcrumb from "@/components/Breadcrumb.astro";
-import Main from "@/components/Main.astro";
+import { getRelativeLocaleUrl } from "astro:i18n";
+import { useTranslations } from "@/i18n";
+import IconChevronLeft from "@/assets/icons/IconChevronLeft.svg";
+import PostToc from "@/components/PostToc.astro";
 import Footer from "@/components/Footer.astro";
 import config from "@/config";
 
@@ -15,7 +17,9 @@ if (!about) {
   );
 }
 
-const { Content } = await render(about);
+const { Content, headings } = await render(about);
+const locale = Astro.currentLocale ?? config.site.lang;
+const t = useTranslations(locale);
 ---
 
 <Layout
@@ -26,11 +30,17 @@ const { Content } = await render(about);
 >
   <Header />
 
-  <Breadcrumb />
-
-  <Main pageTitle={about.data.title} class="app-prose">
-    <Content />
-  </Main>
-
+  <main id="main-content" class="reading-layout pb-12">
+    <a href={getRelativeLocaleUrl(locale, "")} class="back-link"
+      ><IconChevronLeft class="size-4" />{t.nav.home}</a
+    >
+    <div class="post-body">
+      <PostToc {headings} />
+      <h1 class="mb-10 text-3xl font-medium">{about.data.title}</h1>
+      <article id="article" class="app-prose max-w-app">
+        <Content />
+      </article>
+    </div>
+  </main>
   <Footer />
 </Layout>

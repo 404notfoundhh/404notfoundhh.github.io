@@ -4,7 +4,7 @@ pubDatetime: 2026-12-03T17:00:00+08:00
 featured: false
 draft: true
 tags:
-  - 生活
+  - 生活记录
   - 滑雪
 description: 记录滑雪的感受。
 ---

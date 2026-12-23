@@ -29,6 +29,13 @@ export interface UIStrings {
     page: string;
   };
   home: {
+    technology: string;
+    experiences: string;
+    greeting: string;
+    intro: string;
+    journal: string;
+    emptyCategory: string;
+    fromOtherSections: string;
     socialLinks: string;
     featured: string;
     recentPosts: string;

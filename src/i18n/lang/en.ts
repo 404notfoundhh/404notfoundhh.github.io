@@ -30,6 +30,15 @@ export default {
     page: "Page",
   },
   home: {
+    technology: "Technology and learning",
+    experiences: "Work and life",
+    greeting: "Hi, I’m Evan.",
+    intro:
+      "After five years in frontend development, I started building AI agents in 2026.",
+    journal:
+      "I write about problems I’m working through, days on the slopes, travel and training.",
+    fromOtherSections: "From another section",
+    emptyCategory: "There are no published posts in this section yet.",
     socialLinks: "Social Links",
     featured: "Featured",
     recentPosts: "Recent Posts",

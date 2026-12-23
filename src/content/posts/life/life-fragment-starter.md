@@ -4,7 +4,7 @@ pubDatetime: 2026-12-03T16:00:00+08:00
 featured: false
 draft: true
 tags:
-  - 生活
+  - 生活记录
 description: 生活随笔的结构示例，填好内容后把 draft 改为 false 即可发布。
 ---
 

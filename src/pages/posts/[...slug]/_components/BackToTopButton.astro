@@ -5,7 +5,7 @@ import IconListTree from "@/assets/icons/IconListTree.svg";
 import IconX from "@/assets/icons/IconX.svg";
 import { useTranslations } from "@/i18n";
 import { buildTocTree, hasToc } from "@/utils/buildTocTree";
-import TocList from "./TocList.astro";
+import TocList from "@/components/TocList.astro";
 
 type Props = { headings?: MarkdownHeading[] };
 
@@ -259,8 +259,8 @@ const items = withToc ? buildTocTree(headings) : [];
     }
   }
 
-  /* The side TOC takes over from 80rem while it has room (PostToc.astro). */
-  @media (min-width: 80rem) {
+  /* The side TOC takes over from 64rem while it has room (PostToc.astro). */
+  @media (min-width: 64rem) {
     .post-fab:has([data-has-toc]):not([data-side-toc-hidden]) {
       display: none;
     }

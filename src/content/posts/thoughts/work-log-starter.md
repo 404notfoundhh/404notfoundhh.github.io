@@ -4,7 +4,7 @@ pubDatetime: 2026-12-03T16:00:00+08:00
 featured: false
 draft: true
 tags:
-  - 工作
+  - 职业成长
 description: 工作周报/项目复盘的结构示例，填好内容后把 draft 改为 false 即可发布。
 ---
 

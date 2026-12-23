@@ -5,8 +5,8 @@
  *
  * 校验规则：
  * 1. 每篇文章必须有非空的 title、description、pubDatetime
- * 2. tags 必须存在，且第一个标签必须是四大分类之一（工作/生活/学习/感悟）
- * 3. 文件必须放在与分类对应的目录下（work/life/learning/thoughts）
+ * 2. tags 必须存在，且第一个标签必须是categories.json 中的分类之一
+ * 3. 文件必须放在与分类对应的目录下
  * 4. posts 目录下不允许游离文件（非 .md/.mdx 且非图片）：内容系统不会加载它们
  *
  * 结构性错误（类型错误、缺字段导致 schema 不过）由 astro build 的
@@ -23,6 +23,10 @@ const IMAGE_PATTERN = /\.(png|jpe?g|webp|svg|gif|avif|mp4|webm)$/i;
 
 const { categories } = JSON.parse(readFileSync(CATEGORIES_FILE, "utf-8"));
 const labelToKey = new Map(categories.map(({ label, key }) => [label, key]));
+// Older posts may still carry their original category name.
+for (const { key, legacyLabel } of categories) {
+  if (legacyLabel) labelToKey.set(legacyLabel, key);
+}
 const keyToLabel = new Map(categories.map(({ label, key }) => [key, label]));
 
 const { groups } = JSON.parse(readFileSync(TAGS_FILE, "utf-8"));

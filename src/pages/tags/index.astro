@@ -6,10 +6,9 @@ import Breadcrumb from "@/components/Breadcrumb.astro";
 import Main from "@/components/Main.astro";
 import Footer from "@/components/Footer.astro";
 import Tag from "@/components/Tag.astro";
-import IconHash from "@/assets/icons/IconHash.svg";
 import { getUniqueTags } from "@/utils/getUniqueTags";
 import { postFilter } from "@/utils/postFilter";
-import { slugifyAll, slugifyStr } from "@/utils/slugify";
+import { slugifyStr } from "@/utils/slugify";
 import { useTranslations } from "@/i18n";
 import config from "@/config";
 import tagRegistry from "@/data/tags.json";
@@ -18,26 +17,20 @@ import categoriesRegistry from "@/data/categories.json";
 const posts = await getCollection("posts", postFilter);
 const usedTags = getUniqueTags(posts);
 
-const postCountBySlug = new Map<string, number>();
-for (const { data } of posts) {
-  for (const slug of slugifyAll(data.tags)) {
-    postCountBySlug.set(slug, (postCountBySlug.get(slug) ?? 0) + 1);
-  }
-}
+const publishedSlugs = new Set(usedTags.map(({ tag }) => tag));
 
-// 词表分组：已在文章中使用的标签可点击进入聚合页，未使用的灰显占位
-const registryGroups = tagRegistry.groups.map(({ name, tags }) => ({
-  name,
-  tags: tags.map(label => ({
-    label,
-    count: postCountBySlug.get(slugifyStr(label)) ?? 0,
-  })),
-}));
+// Only show topics that readers can open.
+const registryGroups = tagRegistry.groups
+  .map(({ name, tags }) => ({
+    name,
+    tags: tags.filter(label => publishedSlugs.has(slugifyStr(label))),
+  }))
+  .filter(group => group.tags.length > 0);
 
 const registeredSlugs = new Set(
   tagRegistry.groups.flatMap(({ tags }) => tags.map(slugifyStr))
 );
-// 分类标签（工作/生活/学习/感悟）由 /categories 页承载，不在 /tags 重复列出
+// 分类标签由 /categories 页承载，不在 /tags 重复列出
 const categoryLabels = new Set(
   categoriesRegistry.categories.map(({ label }) => label)
 );
@@ -62,19 +55,9 @@ const t = useTranslations(locale);
           <section>
             <h2 class="mb-3 text-lg font-medium">{name}</h2>
             <ul class="flex flex-wrap gap-4">
-              {tags.map(({ label, count }) =>
-                count > 0 ? (
-                  <Tag tag={slugifyStr(label)} tagName={label} />
-                ) : (
-                  <li
-                    class="text-muted-foreground flex items-center gap-0.5 text-lg opacity-50"
-                    title="还没有文章，写一篇就会点亮"
-                  >
-                    <IconHash class="size-5 opacity-80" />
-                    {label}
-                  </li>
-                )
-              )}
+              {tags.map(label => (
+                <Tag tag={slugifyStr(label)} tagName={label} />
+              ))}
             </ul>
           </section>
         ))
