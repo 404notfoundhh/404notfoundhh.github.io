@@ -2,6 +2,7 @@
 title: 你好，Kittiwake —— 这个博客的开始
 pubDatetime: 2026-12-03T16:00:00+08:00
 featured: true
+cover: ../../../assets/kittiwake.webp
 draft: false
 tags:
   - 感悟

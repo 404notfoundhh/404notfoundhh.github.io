@@ -1,0 +1,67 @@
+---
+import { getRelativeLocaleUrl } from "astro:i18n";
+import Bot from "@lucide/astro/icons/bot";
+import Network from "@lucide/astro/icons/network";
+import Terminal from "@lucide/astro/icons/terminal";
+import Compass from "@lucide/astro/icons/compass";
+import MountainSnow from "@lucide/astro/icons/mountain-snow";
+import { categories } from "@/data/categories.json";
+import config from "@/config";
+
+type Props = { topics: typeof categories };
+const { topics } = Astro.props;
+const locale = Astro.currentLocale ?? config.site.lang;
+const icons: Record<string, typeof Bot> = {
+  ai: Bot,
+  learning: Network,
+  fullstack: Terminal,
+  thoughts: Compass,
+  life: MountainSnow,
+};
+---
+
+<ul class="topics grid gap-4">
+  {
+    topics.map(({ key, label, summary }) => {
+      const Icon = icons[key] ?? Compass;
+      return (
+        <li>
+          <a
+            href={getRelativeLocaleUrl(locale, `categories/${key}`)}
+            class="border-border hover:border-accent/50 hover:bg-muted flex h-full items-center gap-3 rounded-2xl border px-3.5 py-3 transition-colors"
+          >
+            <span
+              class="topic-icon"
+              style={`--topic:var(--topic-${key}, var(--accent))`}
+            >
+              <Icon size={23} stroke-width={1.75} aria-hidden="true" />
+            </span>
+            <span>
+              <span class="block text-[0.94rem] leading-6 font-medium">
+                {label}
+              </span>
+              <span class="text-muted-foreground mt-0.5 block text-[0.8rem]">
+                {summary}
+              </span>
+            </span>
+          </a>
+        </li>
+      );
+    })
+  }
+</ul>
+<style>
+  .topics {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+  }
+  .topic-icon {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    flex-shrink: 0;
+    color: var(--topic);
+    background: color-mix(in srgb, var(--topic) 12%, transparent);
+    border-radius: 50%;
+  }
+</style>

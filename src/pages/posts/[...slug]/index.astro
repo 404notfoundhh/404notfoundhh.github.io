@@ -14,7 +14,8 @@ import ShareLinks from "./_components/ShareLinks.astro";
 import BackButton from "./_components/BackButton.astro";
 import BackToTopButton from "./_components/BackToTopButton.astro";
 import AdjacentPostNav from "./_components/AdjacentPostNav.astro";
-import PostToc from "./_components/PostToc.astro";
+import PostToc from "@/components/PostToc.astro";
+import { Image } from "astro:assets";
 import PostEnd from "@/custom/PostEnd.astro";
 import config from "@/config";
 
@@ -66,7 +67,8 @@ const locale = Astro.currentLocale ?? config.site.lang;
 const {
   title,
   description,
-  ogImage: initOgImage,
+  cover,
+  ogImage: initOgImage = cover,
   canonicalURL,
   pubDatetime,
   modDatetime,
@@ -96,7 +98,7 @@ if (!ogImageUrl && config.features.dynamicOgImage) {
 }
 
 const ogImage = ogImageUrl
-  ? new URL(ogImageUrl, Astro.url.origin).href
+  ? new URL(ogImageUrl, Astro.site ?? Astro.url).href
   : undefined;
 ---
 
@@ -114,36 +116,46 @@ const ogImage = ogImageUrl
 
   <main
     id="main-content"
-    class:list={["app-layout", { "mt-8": !config.features.showBackButton }]}
+    class:list={["reading-layout", { "mt-8": !config.features.showBackButton }]}
     data-pagefind-body
   >
-    <h1
-      style={{ viewTransitionName: toTransitionName(post.id) }}
-      class="text-accent inline-block text-2xl font-bold sm:text-3xl"
-    >
-      {title}
-    </h1>
-
-    <div class="my-2 flex items-center gap-2">
-      <Datetime {pubDatetime} {modDatetime} {timezone} size="lg" />
-      <span
-        aria-hidden="true"
-        class:list={[
-          "text-muted-foreground max-sm:hidden",
-          { hidden: !config.features.editPost?.enabled || hideEditPost },
-        ]}
-      >
-        |
-      </span>
-      <EditPost {hideEditPost} {post} class="max-sm:hidden" />
-    </div>
-
-    <div class="post-body mt-8">
+    <div class="post-body">
       <PostToc headings={tocHeadings} />
+      <h1
+        style={{ viewTransitionName: toTransitionName(post.id) }}
+        class="inline-block text-2xl font-semibold text-balance sm:text-3xl"
+      >
+        {title}
+      </h1>
+
+      <div class="my-2 flex items-center gap-2">
+        <Datetime {pubDatetime} {modDatetime} {timezone} size="lg" />
+        <span
+          aria-hidden="true"
+          class:list={[
+            "text-muted-foreground max-sm:hidden",
+            { hidden: !config.features.editPost?.enabled || hideEditPost },
+          ]}
+        >
+          |
+        </span>
+        <EditPost {hideEditPost} {post} class="max-sm:hidden" />
+      </div>
+
+      {
+        cover && (
+          <Image
+            src={cover}
+            alt=""
+            loading="eager"
+            class="mt-7 mb-8 w-full rounded-2xl"
+          />
+        )
+      }
       <article
         id="article"
         class:list={[
-          "w-full",
+          "mt-8 w-full",
           "app-prose max-w-app",
           "prose-pre:bg-(--shiki-light-bg) dark:prose-pre:bg-(--shiki-dark-bg)",
         ]}

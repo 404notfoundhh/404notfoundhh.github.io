@@ -27,13 +27,25 @@
 }
 
 @utility app-layout {
-  @apply max-w-app mx-auto w-full px-4;
+  width: min(100% - 2.5rem, 64rem);
+  margin-inline: auto;
+}
+
+@utility reading-layout {
+  @apply app-layout;
+  @media (width >= 64rem) {
+    padding-inline-end: 17rem;
+  }
 }
 
 @utility active-nav {
-  @apply underline decoration-wavy decoration-2 underline-offset-8;
+  @apply text-accent;
 }
 
 :target {
-  scroll-margin-block: 1rem;
+  scroll-margin-block: 4rem;
+}
+
+.back-link {
+  @apply bg-muted border-border hover:text-accent my-5 inline-flex items-center gap-1 rounded-lg border px-2 py-1 text-sm;
 }

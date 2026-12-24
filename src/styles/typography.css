@@ -4,6 +4,8 @@
   /* ===== Override default Tailwind Typography styles ===== */
   .app-prose {
     @apply prose;
+    line-height: 1.95;
+    overflow-wrap: anywhere;
 
     h1,
     h2,
@@ -14,7 +16,7 @@
     }
 
     h3 {
-      @apply italic;
+      @apply not-italic;
     }
 
     p,

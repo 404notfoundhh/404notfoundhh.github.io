@@ -1,68 +1,44 @@
 ---
-title: "关于"
-description: "我是谁，这个博客写什么。"
+title: 关于我
+description: 我是 Evan，做了五年前端，2026 年转向 AI Agent 开发。这里写工作和学习，也写滑雪、旅行和健身。
 ---
 
-<!-- TODO: 把下面的占位内容替换成你自己的介绍，删掉这段注释后即可发布 -->
+你好，我是 Evan，在 GitHub 上叫 404notfoundhh。
 
-## 我是谁
+2020 年计算机专业毕业后，我做了五年前端。2026 年，我换了个方向，开始做 AI Agent 开发。
 
-你好，我是 Jiangdianyin。
+## 从一个发送按钮说起
 
-<!-- 一两句话介绍自己：职业、正在做的事、正在学的东西 -->
+做聊天界面时，我经常琢磨，用户点了「发送」，第一句话还没回来，屏幕上该显示什么？
 
-## 我的标签
+换了岗位，我还是会想起那个按钮。
 
-写代码，也认真生活。这些是我会持续写到的方向：
+比如一条消息发出去，等了六分钟才收到回复。时间花在了哪里？中间调了几次工具？如果一个 Agent 把任务交给另一个 Agent，我还能不能顺着同一条记录找到卡住的那一步？
 
-<div class="not-prose flex flex-col gap-3">
-  <div class="flex flex-wrap items-center gap-2">
-    <span class="text-muted-foreground w-20 shrink-0 text-sm">技术方向</span>
-    <span class="border-border bg-muted rounded-md border px-3 py-1 text-sm"
-      >Web前端</span
-    >
-    <span class="border-border bg-muted rounded-md border px-3 py-1 text-sm"
-      >AI应用开发</span
-    >
-    <span class="border-border bg-muted rounded-md border px-3 py-1 text-sm"
-      >后端开发</span
-    >
-  </div>
-  <div class="flex flex-wrap items-center gap-2">
-    <span class="text-muted-foreground w-20 shrink-0 text-sm">兴趣爱好</span>
-    <span class="border-border bg-muted rounded-md border px-3 py-1 text-sm"
-      >滑雪</span
-    >
-    <span class="border-border bg-muted rounded-md border px-3 py-1 text-sm"
-      >健身</span
-    >
-    <span class="border-border bg-muted rounded-md border px-3 py-1 text-sm"
-      >旅游</span
-    >
-    <span class="border-border bg-muted rounded-md border px-3 py-1 text-sm"
-      >摄影</span
-    >
-    <span class="border-border bg-muted rounded-md border px-3 py-1 text-sm"
-      >LOL</span
-    >
-  </div>
-  <div class="flex flex-wrap items-center gap-2">
-    <span class="text-muted-foreground w-20 shrink-0 text-sm">持续学习</span>
-    <span class="border-border bg-muted rounded-md border px-3 py-1 text-sm"
-      >理财学习</span
-    >
-  </div>
-</div>
+我做过聊天界面的流式输出，也给 Agent 写过记录调用过程的插件。慢慢地我发现，想在界面上写一句准确的「正在做什么」，得先弄明白整个系统是怎么工作的。
 
-## 这个博客写什么
+我想把这些问题一个个写下来。有时会往底下多挖一层，推一遍算法。有时会顺着一次请求，把页面、服务端和部署串起来。
 
-这里是我把工作、生活、学习和感悟沉淀下来的地方。三趾鸥（Kittiwake）是一种常年栖息在海上的鸥鸟，我希望自己也保持这种状态：不停留、持续向前。
+## 写了五篇，停了六年
 
-- **工作** —— 项目复盘、职场记录、效率与方法
-- **生活** —— 日常随笔、见闻片段、热爱的事
-- **学习** —— 学习笔记、技术钻研、读书摘记
-- **感悟** —— 所思所想、阶段复盘、自省与沉淀
+刚毕业那会儿，我在掘金写过五篇源码分析。每次写都很费劲。读代码时觉得自己懂了，真要解释作者为什么这么设计，常常写到一半就得回去再读一遍。
 
-## 如何找到我
+后来我停了下来。总觉得还得再想想，等心里有个一百分的答案再动笔。再捡起写博客这件事，已经是六年后了。
 
-- GitHub：[404notfoundhh](https://github.com/404notfoundhh)
+这次我想把顺序调过来。先写下今天能讲明白的部分，哪天发现自己想错了，就回来改。几年后再读，我也想知道当时的自己是怎么想的。
+
+## 代码之外
+
+我喜欢单板滑雪。第一次去崇礼富龙，是看见以前的同事在群里约滑雪，想了一会儿，问了句「能不能带我一个？」
+
+起初是觉得单板很酷。真到了雪场，最喜欢的反倒是眼前那一大片白。看着看着，人就安静下来了。
+
+平时我也健身，喜欢旅行。接下来想学点摄影，试试看能不能把那种安静拍下来。
+
+## 为什么叫 Kittiwake
+
+Kittiwake 是三趾鸥的英文名。我喜欢它常年在海上飞的样子，所以把这个名字留给了博客。[写下第一篇文章](/posts/thoughts/hello-kittiwake/)时，我给自己定了一个很宽松的更新计划。
+
+> 有东西就写，没有就飞着。
+
+可以在 [GitHub](https://github.com/404notfoundhh) 找到我。

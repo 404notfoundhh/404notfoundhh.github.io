@@ -34,7 +34,9 @@ const datetime = dayjs(isModified ? modDatetime : pubDatetime).tz(
   resolveTimezone(postTimezone ?? config.site.timezone)
 );
 
-const date = datetime.format("D MMM, YYYY");
+const date = datetime.format(
+  Astro.currentLocale === "zh-CN" ? "YYYY.MM.DD" : "D MMM, YYYY"
+);
 ---
 
 <div
